@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+httpcore2>=2,<3
+pdfplumber>=0.11,<0.12
+pillow>=11
+pydantic>=2.10,<3
+pydantic-settings>=2.6,<3
+snowballstemmer>=3,<4
+sqlalchemy>=2.0.36,<3
+uvicorn>=0.32,<1

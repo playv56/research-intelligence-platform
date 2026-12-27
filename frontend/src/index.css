@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Color Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-tertiary: #e8e8ed;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --text-tertiary: #a1a1a6;
+
+  /* Apple Blue & Accent Colors */
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-alpha: rgba(0, 113, 227, 0.1);
+  --apple-green: #34c759;
+  --apple-gray-badge: #86868b;
+  --apple-gray-bg: rgba(134, 134, 139, 0.12);
+
+  /* Glassmorphism Surface Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-hover: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-blur: blur(20px);
+
+  /* Multi-layered Soft Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.04);
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Spring Physics Animation */
+  --spring-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body {
+    font-family:
+      "IBM Plex Sans Arabic",
+      "IBM Plex Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Glassmorphism Cards & Panels */
+.apple-glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--spring-transition);
+}
+
+.apple-glass-card:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.apple-glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+/* Primary Button */
+.apple-btn-primary {
+  background-color: var(--apple-blue);
+  color: #ffffff;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--spring-transition);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.3);
+}
+
+.apple-btn-primary:hover {
+  background-color: var(--apple-blue-hover);
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.4);
+}
+
+.apple-btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Secondary Button */
+.apple-btn-secondary {
+  background-color: var(--apple-gray-bg);
+  color: var(--text-primary);
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--spring-transition);
+  border: 1px solid transparent;
+}
+
+.apple-btn-secondary:hover {
+  background-color: rgba(134, 134, 139, 0.2);
+  transform: scale(1.02);
+}
+
+.apple-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Apple Badge */
+.apple-badge {
+  background-color: var(--apple-gray-bg);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.apple-badge-blue {
+  background-color: var(--apple-blue-alpha);
+  color: var(--apple-blue);
+}
+
+.apple-badge-green {
+  background-color: rgba(52, 199, 89, 0.12);
+  color: var(--apple-green);
+}
+
+/* Inputs */
+.apple-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: var(--spring-transition);
+  outline: none;
+}
+
+.apple-input:focus {
+  background: #ffffff;
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 4px var(--apple-blue-alpha);
+}
+
+/* Legacy backward-compatibility mappings */
+.gov-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  transition: var(--spring-transition);
+}
+
+.gov-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.gov-btn-primary {
+  background-color: var(--apple-blue);
+  color: #ffffff;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--spring-transition);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.25);
+}
+
+.gov-btn-primary:hover {
+  background-color: var(--apple-blue-hover);
+  transform: scale(1.02);
+}
+
+.gov-btn-secondary {
+  background-color: var(--apple-gray-bg);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--spring-transition);
+}
+
+.gov-badge {
+  background-color: var(--apple-gray-bg);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Force typography in Print Mode */
+@media print {
+  * {
+    font-family: inherit !important;
+  }
+  body,
+  .print\:font-sans {
+    font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif !important;
+  }
+}
+
+/* `space-x` puts its margin on the left. In Arabic the gap belongs on the other side. */
+html[dir="rtl"]
+  [class*="space-x-"]:not([dir="ltr"], [dir="ltr"] *)
+  > :not([hidden])
+  ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
